@@ -17,8 +17,13 @@ End-to-end RFP workspace and Agency Brain application built with React (Vite), P
    ```bash
    docker compose up -d --build
    ```
+   On startup, the backend runs Alembic migrations (`alembic upgrade head`) and seeds the admin user from `.env` (`ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`).
+   To run the seed command manually:
+   ```bash
+   docker compose exec backend python -m app.seed
+   ```
 4. Open the services in your browser:
-   - Frontend: http://localhost:5173
+   - Frontend: http://localhost:5173 (sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`)
    - Backend health check: http://localhost:8000/health
    - MinIO Console: http://localhost:9001 (credentials from `.env`: `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD`)
 
@@ -51,6 +56,6 @@ Run the full test suite (backend unit tests, frontend unit tests, and Playwright
 ```
 
 ### Coverage Summary
-- **Backend coverage:** 100.0% (19 / 19 statements)
-- **Frontend coverage:** 100.0% lines/statements (46 / 46 lines)
-- **Playwright E2E tests:** 1 passed
+- **Backend coverage:** 93.0% (187 / 201 statements, 7 unit tests)
+- **Frontend coverage:** 97.0% lines/statements (287 / 296 lines, 5 unit tests)
+- **Playwright E2E tests:** 4 passed
