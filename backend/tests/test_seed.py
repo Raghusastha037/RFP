@@ -9,6 +9,8 @@ from app.security import verify_password
 
 def test_seed_admin_is_idempotent(db_session: Session) -> None:
     first_settings = Settings(
+        database_url="sqlite+pysqlite:///:memory:",
+        session_secret="test-secret",
         admin_name="First Admin",
         admin_email="admin@sedin.example",
         admin_password="pass1",
@@ -18,6 +20,8 @@ def test_seed_admin_is_idempotent(db_session: Session) -> None:
     assert verify_password("pass1", user1.password_hash)
 
     second_settings = Settings(
+        database_url="sqlite+pysqlite:///:memory:",
+        session_secret="test-secret",
         admin_name="Updated Admin",
         admin_email="admin@sedin.example",
         admin_password="pass2",

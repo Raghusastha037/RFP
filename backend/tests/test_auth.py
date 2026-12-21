@@ -10,6 +10,7 @@ from app.security import verify_password
 
 def _seed_test_admin(db_session: Session) -> User:
     settings = Settings(
+        database_url="sqlite+pysqlite:///:memory:",
         admin_name="Admin User",
         admin_email="admin@sedin.example",
         admin_password="secret-password",
