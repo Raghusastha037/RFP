@@ -9,7 +9,7 @@ fi
 mkdir -p coverage
 
 echo "==> Starting application stack..."
-docker compose up -d --build --wait
+docker compose up -d --build --renew-anon-volumes --wait
 
 echo "==> Running backend unit tests with coverage..."
 docker compose exec -T -e USE_FAKE_EXTERNAL_SERVICES=true backend \
